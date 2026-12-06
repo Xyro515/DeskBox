@@ -1,0 +1,15 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <AssemblyName>DeskBox</AssemblyName>
+    <Product>DeskBox</Product>
+    <Company>DeskBox</Company>
+    <UseWPF>true</UseWPF>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+  </PropertyGroup>
+  <ItemGroup>
+    <Resource Include="..\mobile\assets\deskbox-logo.jpg" Link="Assets\deskbox-logo.jpg" />
+  </ItemGroup>
+</Project>

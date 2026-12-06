@@ -1,12 +1,16 @@
 {
   "expo": {
-    "name": "PhoneBox Lite",
+    "name": "DeskBox",
     "slug": "phonebox-lite",
     "scheme": "phoneboxlite",
     "version": "0.1.0",
-    "orientation": "portrait",
+    "orientation": "landscape",
     "userInterfaceStyle": "dark",
-    "plugins": ["expo-router", "expo-secure-store"],
+    "plugins": [
+      "expo-router",
+      "expo-secure-store",
+      ["expo-camera", { "cameraPermission": "Allow DeskBox to scan the desktop pairing QR code." }]
+    ],
     "android": { "package": "com.example.phoneboxlite" }
   }
 }

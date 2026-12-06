@@ -5,7 +5,15 @@
   "packageManager": "pnpm@9.15.0",
   "scripts": {
     "dev:agent": "pnpm --dir apps/desktop-agent dev",
+    "dev:desktop": "corepack pnpm --dir apps/desktop-app dev",
+    "dev:wpf": "corepack pnpm --dir apps/desktop-app build && dotnet run --project apps/desktop-wpf/PhoneBox.Desktop.csproj",
     "build:agent": "pnpm --dir apps/desktop-agent build",
-    "dev:mobile": "pnpm --dir apps/mobile start"
+    "dev:mobile": "pnpm --dir apps/mobile start",
+    "typecheck": "pnpm --dir apps/desktop-agent exec tsc --noEmit && pnpm --dir apps/mobile exec tsc --noEmit",
+    "test": "pnpm --dir apps/desktop-agent test",
+    "format:check": "pnpm exec prettier --check \"**/*.{ts,tsx,json,md}\"",
+    "build:mobile": "pnpm --dir apps/mobile exec expo export --platform android",
+    "install:agent": "powershell -ExecutionPolicy Bypass -File scripts/install-agent.ps1",
+    "uninstall:agent": "powershell -ExecutionPolicy Bypass -File scripts/uninstall-agent.ps1"
   }
 }

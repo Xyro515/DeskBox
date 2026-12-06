@@ -7,14 +7,26 @@ export async function getCodexSummary(): Promise<CodexSummary> {
   const codexHome = path.join(os.homedir(), ".codex");
   const sessionsDir = path.join(codexHome, "sessions");
   try {
-    const entries = await fs.readdir(sessionsDir, { withFileTypes: true });
-    const files = await Promise.all(entries
-      .filter(e => e.isFile() && (e.name.endsWith(".jsonl") || e.name.endsWith(".json")))
-      .map(async e => {
-        const full = path.join(sessionsDir, e.name);
-        const stat = await fs.stat(full);
-        return { name: e.name, modifiedAt: stat.mtime.toISOString(), sizeBytes: stat.size };
+    const files: CodexSummary["recentSessionFiles"] = [];
+
+    async function scan(directory: string) {
+      const entries = await fs.readdir(directory, { withFileTypes: true });
+      await Promise.all(entries.map(async entry => {
+        const full = path.join(directory, entry.name);
+        if (entry.isDirectory()) {
+          await scan(full);
+        } else if (entry.isFile() && (entry.name.endsWith(".jsonl") || entry.name.endsWith(".json"))) {
+          const stat = await fs.stat(full);
+          files.push({
+            name: path.relative(sessionsDir, full).replace(/\\/g, "/"),
+            modifiedAt: stat.mtime.toISOString(),
+            sizeBytes: stat.size
+          });
+        }
       }));
+    }
+
+    await scan(sessionsDir);
     return {
       available: true,
       sessionsDirectoryFound: true,

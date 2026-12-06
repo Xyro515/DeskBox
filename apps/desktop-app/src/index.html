@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'">
+    <title>DeskBox</title>
+    <link rel="stylesheet" href="./styles.css">
+  </head>
+  <body>
+    <main class="shell">
+      <header class="brand"><span class="brand-mark">D</span><span>DESKBOX <b>DESKTOP</b></span></header>
+      <section class="content">
+        <p class="eyebrow">MOBILE PAIRING</p>
+        <h1>Connect your phone</h1>
+        <p class="intro">Generate a one-time QR code and scan it from DeskBox settings.</p>
+        <div class="notice">The desktop agent must be running. The QR contains a temporary code, never your long-lived token.</div>
+
+        <label for="transport">Connection method</label>
+        <select id="transport">
+          <option value="usb">USB — this PC</option>
+          <option value="wifi">Wi-Fi — trusted HTTPS</option>
+        </select>
+
+        <div id="wifi-fields" class="wifi-fields" hidden>
+          <label for="public-url">Agent HTTPS URL</label>
+          <input id="public-url" type="url" placeholder="https://YOUR-PC-IP:8787" autocomplete="url">
+          <p class="hint">Use the same trusted HTTPS address configured for the desktop agent.</p>
+        </div>
+
+        <button id="generate" type="button">Generate pairing QR</button>
+        <p id="error" class="error" role="alert" hidden></p>
+
+        <section id="result" class="result" hidden aria-live="polite">
+          <img id="qr" alt="One-time DeskBox pairing QR code">
+          <strong id="expiry"></strong>
+          <p>Keep this QR private. It can be used once and expires in two minutes.</p>
+          <button id="regenerate" class="secondary" type="button">Generate a new QR</button>
+        </section>
+      </section>
+      <footer>USB requires <code>adb reverse tcp:8787 tcp:8787</code>.</footer>
+    </main>
+    <script src="./renderer.js"></script>
+  </body>
+</html>
