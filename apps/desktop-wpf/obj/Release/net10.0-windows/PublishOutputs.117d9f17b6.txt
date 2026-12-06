@@ -1,0 +1,5 @@
+C:\Xyrus\Apps\phonebox-lite\apps\desktop-wpf\bin\DeskBoxBuild3\DeskBox.exe
+C:\Xyrus\Apps\phonebox-lite\apps\desktop-wpf\bin\DeskBoxBuild3\DeskBox.dll
+C:\Xyrus\Apps\phonebox-lite\apps\desktop-wpf\bin\DeskBoxBuild3\DeskBox.deps.json
+C:\Xyrus\Apps\phonebox-lite\apps\desktop-wpf\bin\DeskBoxBuild3\DeskBox.runtimeconfig.json
+C:\Xyrus\Apps\phonebox-lite\apps\desktop-wpf\bin\DeskBoxBuild3\DeskBox.pdb

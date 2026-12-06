@@ -1,0 +1,2 @@
+import { View, Text } from "react-native";
+export default function Codex() { return <View style={{ flex:1, backgroundColor:"#080D18", padding:24, paddingTop:70 }}><Text style={{color:"#F4F7FF",fontSize:28,fontWeight:"800"}}>Codex reports</Text><Text style={{color:"#92A0B9",marginTop:12}}>Session metadata and activity summaries will appear here when the local Codex adapter detects supported data.</Text></View>; }

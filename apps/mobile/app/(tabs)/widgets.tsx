@@ -1,0 +1,2 @@
+import { View, Text } from "react-native";
+export default function Widgets() { return <View style={{ flex:1, backgroundColor:"#080D18", padding:24, paddingTop:70 }}><Text style={{color:"#F4F7FF",fontSize:28,fontWeight:"800"}}>Widgets</Text><Text style={{color:"#92A0B9",marginTop:12}}>Your approved shortcut collection.</Text></View>; }

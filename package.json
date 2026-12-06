@@ -1,0 +1,11 @@
+{
+  "name": "phonebox-lite",
+  "private": true,
+  "version": "0.1.0",
+  "packageManager": "pnpm@9.15.0",
+  "scripts": {
+    "dev:agent": "pnpm --dir apps/desktop-agent dev",
+    "build:agent": "pnpm --dir apps/desktop-agent build",
+    "dev:mobile": "pnpm --dir apps/mobile start"
+  }
+}

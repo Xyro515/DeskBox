@@ -1,0 +1,2 @@
+import { View, Text } from "react-native";
+export default function Reports() { return <View style={{ flex:1, backgroundColor:"#080D18", padding:24, paddingTop:70 }}><Text style={{color:"#F4F7FF",fontSize:28,fontWeight:"800"}}>PC reports</Text><Text style={{color:"#92A0B9",marginTop:12}}>Historical CPU and memory reports will appear here.</Text></View>; }
